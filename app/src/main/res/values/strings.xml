@@ -15,7 +15,7 @@
     <string name="sound_masking_short">Masking</string>
 
     <!-- What each sound is for: one line under its name, and the longer text in the
-         sheet that compares the four (RF-23). -->
+         sheet that compares them all (RF-23). -->
     <string name="sound_white_tagline">Covers sharp, sudden sounds</string>
     <string name="sound_pink_tagline">Balanced and natural</string>
     <string name="sound_brown_tagline">Deep, comfortable for sleep</string>
@@ -24,6 +24,14 @@
     <string name="sound_pink_description">The balanced one. Hearing perceives it as the most natural, because it spreads equal energy across every octave.</string>
     <string name="sound_brown_description">Deep and enveloping, like distant rain or the sea in the background. The most comfortable for sleeping, and the least able to cover a conversation.</string>
     <string name="sound_masking_description">Shaped to cover conversation: it puts its energy where speech lives. The one to use with headphones when there are people around.</string>
+    <string name="sound_green_name">Green noise</string>
+    <string name="sound_green_short">Green</string>
+    <string name="sound_green_tagline">Mid tones, with no hiss</string>
+    <string name="sound_green_description">Mid tones only: no deep rumble and no hiss. Softer than white, with more presence than brown.</string>
+    <string name="sound_rain_name">Rain</string>
+    <string name="sound_rain_short">Rain</string>
+    <string name="sound_rain_tagline">Steady, with no thunder</string>
+    <string name="sound_rain_description">Continuous rain, with loose drops and a level that drifts slowly. No thunder and no sudden sounds.</string>
     <string name="sound_info_title">About the sounds</string>
     <string name="a11y_sound_info">More information</string>
     <string name="timer_title">Sleep timer</string>

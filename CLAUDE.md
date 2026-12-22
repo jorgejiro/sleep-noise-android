@@ -77,7 +77,7 @@ pero solo su núcleo: escuchar un ruido y poder cambiarlo por otro.
 
 | # | Funcionalidad | Estado |
 |---|---|---|
-| F1 | Cuatro ruidos —blanco, rosa, marrón y enmascarador— en bucle indefinido | ✅ Hecho |
+| F1 | Seis sonidos —blanco, rosa, marrón, enmascarador, verde y lluvia— en bucle indefinido | ✅ Hecho; verde y lluvia, sin publicar (ADR 009) |
 | F2 | Cambio de sonido en caliente, con crossfade | ✅ Hecho, en el generador y no en el player |
 | F3 | Al abrir la app suena el último sonido escuchado (por defecto, el enmascarador) | ✅ Hecho |
 | F4 | Volumen a nivel medio al arrancar, con slider en la pantalla principal | ✅ Hecho, aro y slider |
@@ -90,7 +90,7 @@ pero solo su núcleo: escuchar un ruido y poder cambiarlo por otro.
 Los requisitos detallados, con sus criterios de aceptación, están en
 `docs/especificacion-release-1.0.md` §5. Esta tabla es solo el mapa.
 
-**Fuera de la v1**: ruido gris, sonidos naturales, mezclas simultáneas, ecualizador, widget,
+**Fuera de la v1**: ruido gris, sonidos grabados, mezclas simultáneas, ecualizador, widget,
 tile de ajustes rápidos, Wear OS, alarma de despertador.
 
 ---

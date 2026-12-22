@@ -148,19 +148,53 @@ class NoiseSpectrumTest {
         )
     }
 
-    /** Share of total energy falling between 250 Hz and 4 kHz. */
-    private fun speechShare(spectrumDb: DoubleArray): Double {
+    @Test
+    fun `green noise is a hump in the middle, with no rumble and no hiss`() {
+        val spectrum = SpectrumAnalysis.powerSpectrumDb(render(NoiseType.Green), fftSize)
+        val rumble = share(spectrum, 20.0, 200.0)
+        val hiss = share(spectrum, 4_000.0, 16_000.0)
+        report("verde, energía bajo 200 Hz", "%.1f %%".format(rumble * 100))
+        report("verde, energía sobre 4 kHz", "%.1f %%".format(hiss * 100))
+        // No standard defines green noise, so this is the definition: what sets it
+        // apart from brown (rumble) and from masking (hiss) is having neither.
+        assertTrue("rumble is $rumble", rumble < 0.05)
+        assertTrue("hiss is $hiss", hiss < 0.02)
+        assertTrue(
+            "green should have less hiss than the masking noise",
+            hiss < share(
+                SpectrumAnalysis.powerSpectrumDb(render(NoiseType.Masking), fftSize),
+                4_000.0, 16_000.0
+            ) / 3
+        )
+    }
+
+    @Test
+    fun `rain falls gently instead of hissing like white or rumbling like brown`() {
+        val spectrum = SpectrumAnalysis.powerSpectrumDb(render(NoiseType.Rain), fftSize)
+        val slope = SpectrumAnalysis.slopeDbPerOctave(
+            spectrum, SAMPLE_RATE, fftSize, fromHz = 400.0, toHz = 8_000.0
+        )
+        report("lluvia, pendiente 400 Hz - 8 kHz", "%.2f dB/octava".format(slope))
+        // -3,4 is what the prototype approved by ear measured (ADR 009).
+        assertEquals("measured $slope dB/octave", -3.4, slope, 0.6)
+    }
+
+    /** Share of the energy between 250 Hz and 4 kHz, where a conversation lives. */
+    private fun speechShare(spectrumDb: DoubleArray) = share(spectrumDb, 250.0, 4_000.0)
+
+    /** Share of the energy between 20 Hz and 16 kHz that falls in the given band. */
+    private fun share(spectrumDb: DoubleArray, fromHz: Double, toHz: Double): Double {
         val binHz = SAMPLE_RATE.toDouble() / fftSize
-        var speech = 0.0
+        var inside = 0.0
         var total = 0.0
         for (bin in 1 until spectrumDb.size) {
             val hz = bin * binHz
             if (hz < 20.0 || hz > 16_000.0) continue
             val power = Math.pow(10.0, spectrumDb[bin] / 10.0)
             total += power
-            if (hz in 250.0..4_000.0) speech += power
+            if (hz in fromHz..toHz) inside += power
         }
-        return speech / total
+        return inside / total
     }
 
     @Test

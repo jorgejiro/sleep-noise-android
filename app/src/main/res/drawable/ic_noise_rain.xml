@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gotas cayendo en diagonal. El único icono que no dibuja un espectro. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M8,3.5l-1.6,4.4M14.6,3.5l-1.6,4.4M20.8,5.5l-1.6,4.4M5,11.5l-1.6,4.4M11.4,10.8l-1.6,4.4M17.6,13l-1.6,4.4M8.4,17.6l-1.1,3M14.2,18.2l-0.9,2.4"
+        android:strokeColor="#FFFFFF" android:strokeWidth="1.7" android:strokeLineCap="round" />
+</vector>

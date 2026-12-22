@@ -3,9 +3,10 @@ package com.jjrapps.sleepnoise.domain.model
 /**
  * The sounds the app makes.
  *
- * Two of them are named after colours because that is what people search for; the
- * other two exist because of what they *do*. [Pink] is the all-rounder, and
- * [Masking] is shaped to cover conversation — see the specification §2.1.
+ * Most are named after colours because that is what people search for. [Masking] is
+ * named after what it does — cover conversation, ADR 006 — and [Rain] after what it
+ * sounds like, because that is what people who ask for green noise and thunderstorms
+ * are looking for, ADR 009.
  *
  * [key] is what gets persisted, so it must stay stable even if this enum is renamed
  * or reordered: a stored `"brown"` has to keep meaning brown noise for ever.
@@ -14,7 +15,9 @@ enum class NoiseType(val key: String) {
     White("white"),
     Pink("pink"),
     Brown("brown"),
-    Masking("masking");
+    Masking("masking"),
+    Green("green"),
+    Rain("rain");
 
     /**
      * The next sound in the order the app shows them, wrapping round at the end.

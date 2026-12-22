@@ -17,10 +17,14 @@ class NoiseOrderTest {
         assertEquals(NoiseType.Pink, NoiseType.White.next())
         assertEquals(NoiseType.Brown, NoiseType.Pink.next())
         assertEquals(NoiseType.Masking, NoiseType.Brown.next())
+        assertEquals(NoiseType.Green, NoiseType.Masking.next())
+        assertEquals(NoiseType.Rain, NoiseType.Green.next())
     }
 
     @Test
     fun `previous walks it backwards`() {
+        assertEquals(NoiseType.Green, NoiseType.Rain.previous())
+        assertEquals(NoiseType.Masking, NoiseType.Green.previous())
         assertEquals(NoiseType.Brown, NoiseType.Masking.previous())
         assertEquals(NoiseType.Pink, NoiseType.Brown.previous())
         assertEquals(NoiseType.White, NoiseType.Pink.previous())
@@ -28,8 +32,8 @@ class NoiseOrderTest {
 
     @Test
     fun `both ends wrap round, so neither arrow is ever dead`() {
-        assertEquals(NoiseType.White, NoiseType.Masking.next())
-        assertEquals(NoiseType.Masking, NoiseType.White.previous())
+        assertEquals(NoiseType.White, NoiseType.Rain.next())
+        assertEquals(NoiseType.Rain, NoiseType.White.previous())
     }
 
     @Test
@@ -37,5 +41,13 @@ class NoiseOrderTest {
         var type = NoiseType.Default
         repeat(NoiseType.entries.size) { type = type.next() }
         assertEquals(NoiseType.Default, type)
+    }
+
+    @Test
+    fun `the stored keys never change meaning`() {
+        assertEquals(
+            listOf("white", "pink", "brown", "masking", "green", "rain"),
+            NoiseType.entries.map { it.key }
+        )
     }
 }

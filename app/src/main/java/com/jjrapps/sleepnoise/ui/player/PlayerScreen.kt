@@ -240,16 +240,16 @@ internal fun PlayerContent(
                 .padding(bottom = 6.dp)
         )
 
-        // Two by two rather than a row of four: at 390 dp a fourth pill leaves room
-        // for about five characters, and "Enmascarador" is not five characters. The
-        // grid also keeps every target well past 48 dp.
+        // Three by two, with the icon above the name rather than beside it: a third
+        // of the width has room for one or the other. Two rows and not three because
+        // the third would be taken from the ring, which is the screen (ADR 009).
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            NoiseType.entries.chunked(2).forEach { pair ->
+            NoiseType.entries.chunked(3).forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    pair.forEach { type ->
+                    row.forEach { type ->
                         NoisePill(
                             type = type,
                             selected = state.noise == type,
@@ -288,7 +288,7 @@ internal fun PlayerContent(
 
 /**
  * What the current sound is for, always in view, and the way into the sheet that
- * compares the four (RF-23).
+ * compares them all (RF-23).
  *
  * Holding a pill opens the same sheet, but nothing on screen says so: that is the
  * shortcut, and this line is the path that does not need discovering. Same rule as
@@ -411,32 +411,39 @@ private fun NoisePill(
     val background = if (selected) SleepNoiseColors.SurfaceSelected else SleepNoiseColors.Surface
     val border = if (selected) SleepNoiseColors.Accent else SleepNoiseColors.Outline
     val ink = if (selected) SleepNoiseColors.OnBackground else SleepNoiseColors.OnBackgroundMuted
-    Row(
+    Column(
         modifier = modifier
-            .height(58.dp)
+            .heightIn(min = 58.dp)
             .background(background, MaterialTheme.shapes.medium)
             .border(1.dp, border, MaterialTheme.shapes.medium)
             .combinedClickable(
                 onLongClickLabel = stringResource(R.string.a11y_sound_info),
                 onLongClick = onLongClick,
                 onClick = onClick
-            ),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
+            )
+            .padding(horizontal = 6.dp, vertical = 7.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
             painter = painterResource(type.iconRes()),
             contentDescription = null,
             tint = ink,
             modifier = Modifier
-                .padding(end = 9.dp)
+                .padding(bottom = 3.dp)
                 .size(17.dp)
         )
         Text(
             text = stringResource(type.shortNameRes()),
             style = MaterialTheme.typography.bodyLarge,
             color = ink,
-            maxLines = 1
+            maxLines = 1,
+            // With the largest system font "Marrón" is wider than a third of a small
+            // phone. Slightly smaller beats cut in half.
+            autoSize = TextAutoSize.StepBased(
+                minFontSize = 10.sp,
+                maxFontSize = MaterialTheme.typography.bodyLarge.fontSize
+            )
         )
     }
 }

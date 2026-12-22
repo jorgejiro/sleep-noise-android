@@ -148,4 +148,6 @@ fun createGenerator(
     NoiseType.Pink -> PinkNoiseGenerator(seed, sampleRate)
     NoiseType.Brown -> BrownNoiseGenerator(seed, sampleRate)
     NoiseType.Masking -> MaskingNoiseGenerator(seed, sampleRate)
+    NoiseType.Green -> GreenNoiseGenerator(seed, sampleRate)
+    NoiseType.Rain -> RainGenerator(seed, sampleRate)
 }

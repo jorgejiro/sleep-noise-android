@@ -32,9 +32,9 @@ import com.jjrapps.sleepnoise.ui.theme.SleepNoiseColors
 import com.jjrapps.sleepnoise.ui.theme.SleepNoiseTheme
 
 /**
- * What each sound is for, the four of them together (RF-23).
+ * What each sound is for, all of them together (RF-23).
  *
- * All four and not just the one asked about, because the question behind it is which
+ * All of them and not just the one asked about, because the question behind it is which
  * one to pick, and that is a comparison. [highlighted] marks the one that brought the
  * user here: the current sound, or the pill they held.
  *

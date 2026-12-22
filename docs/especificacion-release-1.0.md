@@ -41,7 +41,7 @@ y el primero el que fija el temporizador, los fades y que la interfaz sea oscura
 
 | Bloque | Contenido |
 |---|---|
-| Sonidos | Cuatro: blanco, rosa, marrón y enmascarador, sintetizados en el dispositivo |
+| Sonidos | Cuatro: blanco, rosa, marrón y enmascarador, sintetizados en el dispositivo. Después de la 1.1.1 se suman verde y lluvia (ADR 009) |
 | Reproducción | Bucle indefinido, en segundo plano, con la pantalla apagada, durante horas |
 | Arranque | Automático al abrir la app, con el último sonido escuchado; enmascarador tras instalar |
 | Volumen | Aro arrastrable + slider convencional, con curva perceptual |
@@ -53,7 +53,7 @@ y el primero el que fija el temporizador, los fades y que la interfaz sea oscura
 
 ### 2.2 No entra (y no se discute durante la 1.0)
 
-Ruido gris · sonidos naturales o grabados · mezcla de varios sonidos · ecualizador ·
+Ruido gris · sonidos naturales o grabados (la lluvia **sintetizada** entra después, ADR 009) · mezcla de varios sonidos · ecualizador ·
 modo claro · dynamic color · widget de escritorio · tile de ajustes rápidos · Wear OS · Android Auto ·
 alarma de despertador · estadísticas de sueño · copia de seguridad en la nube · analítica ·
 onboarding con pantallas de bienvenida · valoración in-app.
@@ -154,7 +154,7 @@ Predictive back activo en todas.
 De arriba abajo: marca «SLEEP NOISE» e icono de ajustes · aro de volumen de 264 dp con el botón de
 play/pausa de 100 dp en el centro · nombre del sonido a 34 sp · **línea que dice para qué sirve**, con
 un icono de información (RF-23) · línea de volumen («VOLUMEN 50») ·
-**slider de volumen** · cuatro píldoras de sonido en rejilla 2×2 · separador · fila de temporizador
+**slider de volumen** · seis píldoras de sonido en rejilla 3×2, con el icono sobre el nombre · separador · fila de temporizador
 con su estado y un chevron.
 
 El slider es la corrección acordada sobre el mockup: el aro es un atajo, el slider es el camino
@@ -209,7 +209,7 @@ temporizador o el sistema.
 - *Dado* un sonido en reproducción, *cuando* pasan 8 horas, *entonces* sigue sonando sin cortes,
   saltos ni cambios de nivel.
 
-**RF-03 · Cambio de sonido.** Se puede cambiar entre los cuatro durante la reproducción, en una
+**RF-03 · Cambio de sonido.** Se puede cambiar entre los seis durante la reproducción, en una
 rejilla de 2×2.
 
 - *Dado* que suena ruido marrón, *cuando* se pulsa «Blanco», *entonces* el audio cruza al ruido
@@ -246,7 +246,7 @@ una interrupción, es el final. El usuario ha acabado de escuchar.
 dice para qué sirve. Nace del comentario de un usuario que tenía que volver a la ficha de Play cada vez
 para recordarlo.
 
-- *Cuando* se toca esa línea, *entonces* se abre la hoja «Sobre los sonidos» con los cuatro
+- *Cuando* se toca esa línea, *entonces* se abre la hoja «Sobre los sonidos» con todos
   descritos y el que está elegido destacado.
 - *Cuando* se mantiene pulsada una píldora, *entonces* se abre la misma hoja con **ese** sonido
   destacado, **sin cambiar el que suena**. Es un atajo: el camino que no hay que descubrir es la
@@ -340,8 +340,8 @@ sirvieran para algo o no sirvieran para nada. Sirven (ADR 007).
 
 - *Dado* el ruido blanco sonando, *cuando* se pulsa la flecha de avanzar, *entonces* pasa al rosa,
   con el mismo crossfade que un cambio desde la pantalla, y la notificación pasa a decir su nombre.
-- El orden es el de la pantalla principal —blanco, rosa, marrón, enmascarador— y **da la vuelta en
-  los extremos**: del enmascarador se avanza al blanco. Un orden con final dejaría una flecha muerta
+- El orden es el de la pantalla principal —blanco, rosa, marrón, enmascarador, verde, lluvia— y **da
+  la vuelta en los extremos**: de la lluvia se avanza al blanco. Un orden con final dejaría una flecha muerta
   en cada extremo, que es lo que se estaba arreglando.
 - El «+15 min» del temporizador se mantiene, en el hueco secundario de la derecha y solo mientras
   hay temporizador (RF-08).

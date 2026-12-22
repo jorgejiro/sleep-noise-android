@@ -11,7 +11,7 @@
     <string name="sound_masking_short">Máscara</string>
 
     <!-- Para qué sirve cada sonido: una línea bajo su nombre, y el texto más largo en
-         la hoja que compara los cuatro (RF-23). -->
+         la hoja que los compara todos (RF-23). -->
     <string name="sound_white_tagline">Tapa ruidos agudos y secos</string>
     <string name="sound_pink_tagline">Equilibrado y natural</string>
     <string name="sound_brown_tagline">Grave, cómodo para dormir</string>
@@ -20,6 +20,14 @@
     <string name="sound_pink_description">El equilibrado. El que el oído percibe como más natural, porque reparte la misma energía en cada octava.</string>
     <string name="sound_brown_description">Grave y envolvente, parecido a la lluvia lejana o al mar de fondo. El más cómodo para dormir, y el que menos tapa una conversación.</string>
     <string name="sound_masking_description">Pensado para tapar conversaciones: pone su energía donde vive la voz. El que quieres con auriculares en un sitio con gente.</string>
+    <string name="sound_green_name">Ruido verde</string>
+    <string name="sound_green_short">Verde</string>
+    <string name="sound_green_tagline">Tonos medios, sin siseo</string>
+    <string name="sound_green_description">Solo tonos medios: ni retumbo grave ni siseo. Más suave que el blanco y con más presencia que el marrón.</string>
+    <string name="sound_rain_name">Lluvia</string>
+    <string name="sound_rain_short">Lluvia</string>
+    <string name="sound_rain_tagline">Constante, sin truenos</string>
+    <string name="sound_rain_description">Lluvia continua, con gotas sueltas y un nivel que varía despacio. Sin truenos ni sobresaltos.</string>
     <string name="sound_info_title">Sobre los sonidos</string>
     <string name="a11y_sound_info">Más información</string>
     <string name="timer_title">Temporizador</string>

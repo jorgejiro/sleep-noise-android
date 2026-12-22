@@ -65,6 +65,48 @@ class NoiseLevelTest {
     }
 
     @Test
+    fun `green and rain sit at the target level too`() {
+        for (type in listOf(NoiseType.Green, NoiseType.Rain)) {
+            val measured = rms(render(type))
+            report("$type, RMS", "%.2f dBFS".format(db(measured)))
+            assertEquals("$type", db(TARGET_RMS.toDouble()), db(measured), 1.0)
+        }
+    }
+
+    @Test
+    fun `rain has no jumps in level over minutes, whatever the gusts do`() {
+        // The stream someone falls asleep to: it may move, but never enough to be an
+        // event. Two minutes covers some seventeen gusts.
+        val generator = createGenerator(NoiseType.Rain)
+        val second = FloatArray(SAMPLE_RATE)
+        var limited = 0
+        val levels = (0 until 120).map {
+            generator.generate(second)
+            limited += second.count { sample -> abs(sample) > 0.85f }
+            db(rms(second))
+        }
+        val spread = levels.max() - levels.min()
+        val step = levels.zipWithNext { a, b -> abs(a - b) }.max()
+        report("lluvia, recorrido en 2 min", "%.2f dB".format(spread))
+        report("lluvia, mayor salto en 1 s", "%.2f dB".format(step))
+        report("lluvia, limitadas en 2 min", "%.0f por segundo".format(limited / 120.0))
+        assertTrue("spread of $spread dB", spread < 4.0)
+        assertTrue("step of $step dB", step < 1.5)
+        assertTrue("limits ${limited / 120.0} a second", limited / 120.0 < 200)
+    }
+
+    @Test
+    fun `rain is reproducible after reset, drops and gusts included`() {
+        val generator = createGenerator(NoiseType.Rain)
+        val first = FloatArray(SAMPLE_RATE)
+        val second = FloatArray(SAMPLE_RATE)
+        generator.generate(first)
+        generator.reset()
+        generator.generate(second)
+        assertTrue("reset did not restore the initial state", first.contentEquals(second))
+    }
+
+    @Test
     fun `neither generator drifts away from zero`() {
         for (type in NoiseType.entries) {
             val offset = abs(mean(render(type)))

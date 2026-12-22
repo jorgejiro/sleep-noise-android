@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una joroba en el centro: el ruido verde no tiene graves ni siseo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M2.4,11.2v1.6M6.2,9v6M10.1,4.5v15M13.9,4.5v15M17.8,9v6M21.6,11.2v1.6"
+        android:strokeColor="#FFFFFF" android:strokeWidth="1.7" android:strokeLineCap="round" />
+</vector>

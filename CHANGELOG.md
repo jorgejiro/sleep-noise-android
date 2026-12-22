@@ -15,8 +15,11 @@ ya tiene la app instalada, y `docs/play-release-notes.md` es para quien todavía
 
 ### Añadido
 
+- **Ruido verde y lluvia** (ADR 009), sintetizados como los demás. El verde es una joroba en los
+  medios, sin graves ni siseo. La lluvia es un fondo continuo con gotas sueltas y una deriva lenta de
+  ±1 dB, sin truenos. La rejilla pasa a 3×2, con el icono sobre el nombre, y ocupa el mismo alto.
 - **Qué es cada sonido, dentro de la app** (RF-23). Una línea bajo el nombre dice para qué sirve el
-  que está elegido, y al tocarla se abre una hoja con los cuatro descritos. Mantener pulsada una
+  que está elegido, y al tocarla se abre una hoja que los describe todos. Mantener pulsada una
   píldora abre la misma hoja con ese sonido destacado, sin cambiar el que suena. Lo pidió un usuario
   que volvía a la ficha de Play cada vez para recordarlo.
 

@@ -119,6 +119,8 @@ object NoisePlayer {
             NoiseType.Pink -> R.string.sound_pink_name
             NoiseType.Brown -> R.string.sound_brown_name
             NoiseType.Masking -> R.string.sound_masking_name
+            NoiseType.Green -> R.string.sound_green_name
+            NoiseType.Rain -> R.string.sound_rain_name
         }
     )
 

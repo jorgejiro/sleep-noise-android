@@ -1,5 +1,6 @@
 package com.jjrapps.sleepnoise.audio
 
+import kotlin.math.exp
 import kotlin.math.sqrt
 
 /**
@@ -101,5 +102,9 @@ abstract class FilteredNoiseGenerator(
         const val WARMUP_SAMPLES = 24_000
 
         const val TWO_PI = 2.0 * Math.PI
+
+        /** Coefficient of a one-pole low-pass with its corner at [hz]. */
+        fun onePole(hz: Double, sampleRate: Int): Float =
+            (1.0 - exp(-TWO_PI * hz / sampleRate)).toFloat()
     }
 }
