@@ -21,10 +21,10 @@ LABELS = {
         "timer_row": "Temporizador",
         "timer_90": "1 h 30 min",
         "timer_none": "Sin temporizador",
-        "brown": "Marrón",
+        "rain": "Lluvia",
         "masking": "Máscara",
         "masking_title": "Ruido enmascarador",
-        "brown_title": "Ruido marrón",
+        "rain_tagline": "Constante, sin truenos",
         "changelog": "Novedades",
     },
     "en": {
@@ -35,10 +35,10 @@ LABELS = {
         "timer_row": "Sleep timer",
         "timer_90": "1 h 30 min",
         "timer_none": "No timer",
-        "brown": "Brown",
+        "rain": "Rain",
         "masking": "Masking",
         "masking_title": "Masking noise",
-        "brown_title": "Brown noise",
+        "rain_tagline": "Steady, with no thunder",
         "changelog": "What's new",
     },
 }
@@ -48,7 +48,7 @@ SCENES = [
     "02-elegir-temporizador",
     "03-temporizador-activo",
     "04-control-en-la-notificacion",
-    "05-ruido-marron",
+    "05-lluvia",
     "06-ajustes",
     "07-novedades",
 ]
@@ -147,8 +147,10 @@ def run(device, language, out_dir):
     device.close_shade()
 
     # 05 — otro sonido, para que se vea que hay donde elegir.
-    device.tap(words["brown"])
-    device.wait_for(words["brown_title"])
+    # Se espera por la linea y no por el nombre: «Lluvia» es tambien la pildora, que
+    # esta en pantalla desde antes de tocarla.
+    device.tap(words["rain"])
+    device.wait_for(words["rain_tagline"])
     shot(SCENES[4])
 
     # 06 y 07 — ajustes y novedades.

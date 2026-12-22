@@ -35,11 +35,11 @@ concentrarse en una oficina ruidosa tiene que reconocer su caso en las capturas.
 
 | Fichero | Qué enseña |
 |---|---|
-| `01-suena-enmascarador` | La pantalla principal reproduciendo el enmascarador, que es el sonido que viene puesto: el aro, el nombre y la rejilla de cuatro |
+| `01-suena-enmascarador` | La pantalla principal reproduciendo el enmascarador, que es el sonido que viene puesto: el aro, el nombre y la rejilla de seis |
 | `02-elegir-temporizador` | La hoja del temporizador abierta, con los presets |
 | `03-temporizador-activo` | La principal con la cuenta atrás corriendo |
 | `04-control-en-la-notificacion` | La sombra con el control de reproducción y sus acciones |
-| `05-los-cuatro-sonidos` | La rejilla con los cuatro, para que se vea que hay uno pensado para tapar voces |
+| `05-lluvia` | La lluvia sonando, para que se vea que hay dónde elegir y que no todo son colores de ruido |
 | `06-ajustes` | Ajustes completos: reproducir al abrir, idioma, versión, novedades, comentarios |
 | `07-novedades` | El changelog de la versión |
 

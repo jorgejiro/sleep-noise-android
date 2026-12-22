@@ -28,3 +28,6 @@ captures/
 __pycache__/
 *.pyc
 .venv/
+
+# fastlane
+fastlane/report.xml

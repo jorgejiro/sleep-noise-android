@@ -1,0 +1,39 @@
+# Publishes Sleep Noise to Google Play with fastlane supply. The listing under
+# fastlane/metadata/android is shared with F-Droid, which reads it from the repository.
+
+# Do not auto-generate fastlane/README.md on every run.
+skip_docs
+
+default_platform(:android)
+
+platform :android do
+  desc "Validate the listing, images and screenshots against the API without publishing anything"
+  lane :validar do
+    upload_to_play_store(
+      validate_only: true,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      # No AAB in this edit, so there is no version to attach a changelog to.
+      skip_upload_changelogs: true
+    )
+  end
+
+  desc "Build the signed AAB and publish it to Play production, live (params: track, release_status, images)"
+  lane :subir do |options|
+    ENV["JAVA_HOME"] = "/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+    gradle(task: "app:bundleRelease")
+
+    aab_paths = lane_context[SharedValues::GRADLE_ALL_AAB_OUTPUT_PATHS]
+    UI.user_error!("app:bundleRelease produced no .aab") if aab_paths.nil? || aab_paths.empty?
+
+    images = options.fetch(:images, false)
+    upload_to_play_store(
+      track: options[:track] || "production",
+      release_status: options[:release_status] || "completed",
+      aab: aab_paths.max_by { |path| File.mtime(path) },
+      skip_upload_apk: true,
+      skip_upload_images: !images,
+      skip_upload_screenshots: !images
+    )
+  end
+end

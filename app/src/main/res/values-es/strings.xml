@@ -66,6 +66,13 @@
     <string name="a11y_open_settings">Abrir ajustes</string>
     <string name="a11y_back">Atrás</string>
 
+    <string-array name="changelog_1_2_0">
+        <item>Dos sonidos nuevos. Lluvia: constante, con gotas sueltas y sin truenos. Y ruido verde: tonos medios, sin graves ni siseo.</item>
+        <item>Cada sonido dice ahora para qué sirve, justo debajo de su nombre. Toca esa línea para compararlos todos.</item>
+        <item>Mantén pulsado el botón de un sonido para leer qué es sin cambiar el que está sonando.</item>
+        <item>En pantallas pequeñas, el nombre del sonido ya no desaparece.</item>
+    </string-array>
+
     <string-array name="changelog_1_1_1">
         <item>El botón de pausa ya no se confunde con un cuadrado: las dos barras tienen ahora un hueco entre ellas.</item>
         <item>El teléfono se calla mientras suena el ruido, y vuelve a la normalidad cuando lo paras. Las alarmas siguen pasando.</item>

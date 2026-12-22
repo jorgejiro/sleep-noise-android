@@ -41,7 +41,7 @@ y el primero el que fija el temporizador, los fades y que la interfaz sea oscura
 
 | Bloque | Contenido |
 |---|---|
-| Sonidos | Cuatro: blanco, rosa, marrón y enmascarador, sintetizados en el dispositivo. Después de la 1.1.1 se suman verde y lluvia (ADR 009) |
+| Sonidos | Cuatro: blanco, rosa, marrón y enmascarador, sintetizados en el dispositivo. En la 1.2.0 se suman verde y lluvia (ADR 009) |
 | Reproducción | Bucle indefinido, en segundo plano, con la pantalla apagada, durante horas |
 | Arranque | Automático al abrir la app, con el último sonido escuchado; enmascarador tras instalar |
 | Volumen | Aro arrastrable + slider convencional, con curva perceptual |
@@ -591,7 +591,7 @@ Si se edita un texto, se edita en el script y se vuelve a pasar. Editar el markd
 conteos mintiendo, que es peor que no tenerlos.
 
 Las tres cosas que la descripción larga dice **a propósito**, porque son las que evitan una valoración
-de una estrella el primer día: que hay **cuatro sonidos y ni uno más**, que el ruido está **generado
+de una estrella el primer día: que hay **seis sonidos y no un catálogo**, que el ruido está **generado
 y no grabado**, y que la interfaz es **oscura siempre**.
 
 ### 13.3 Capturas
@@ -636,7 +636,7 @@ la pantalla de Novedades es para quien ya tiene la app, y las notas de Play son 
 |---|---|---|
 | Fabricantes que matan el servicio | El ruido se corta a mitad de la noche y la app parece rota | Wake mode, notificación permanente, y detección del corte para sugerir excluir la app del ahorro de batería |
 | `material3` en alpha | Una subida de versión rompe la UI | Fijar versión exacta, revisar el changelog de la librería antes de subirla, no subir durante H9 |
-| Valoraciones por «solo cuatro sonidos» | Media de estrellas baja desde el primer día | Decirlo en la descripción corta, y explicar que cada uno hace algo distinto en vez de ser un catálogo |
+| Valoraciones por «solo seis sonidos» | Media de estrellas baja desde el primer día | Decirlo en la descripción corta, y explicar que cada uno hace algo distinto en vez de ser un catálogo |
 | Volumen alto durante horas | Riesgo auditivo acumulado, sobre todo con tapones puestos | El nivel sube 6 dB (ADR 006); el volumen del sistema sigue mandando por encima del de la app, y el usuario decide |
 | El fade out del temporizador molesta | Alguien lo percibe como que la app «se muere» | 60 s es largo y es lineal en dB; si aparece la queja, hacerlo configurable en la 1.1 |
 | El aro de volumen no se descubre | El usuario no sabe cambiar el volumen | Ya mitigado: el slider convencional debajo (§4, P1) |

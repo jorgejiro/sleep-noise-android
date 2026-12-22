@@ -1,0 +1,7 @@
+Two new sounds, and the app now tells you what each one is for.
+
+• Rain: steady, with loose drops and no thunder. Generated on your phone, with no recording and no loop.
+• Green noise: mid tones, with no rumble and no hiss.
+• Under the name of each sound you can read what it is for. Tap that line to compare them all, or hold a sound to read about it without changing the one playing.
+
+No accounts, no cloud, no ads, no tracking.

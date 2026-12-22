@@ -33,8 +33,7 @@ y ni uno más».
 ## Consecuencias
 
 - El catálogo deja de ser de cuatro. El criterio se mantiene: cada sonido hace algo que los otros no.
-- **La ficha de Play, la de F-Droid, los README y las capturas siguen hablando de cuatro sonidos**, que
-  es lo que hay publicado. Se cambian al preparar la versión que lleve estos dos.
+- La ficha de Play, la de F-Droid, los README y las capturas pasan a hablar de seis sonidos en la 1.2.0.
 - Las formas se aprobaron de oído sobre un prototipo. El generador de la app coincide con él en
   ±0,7 dB por octava entre 125 Hz y 8 kHz.
 - Los tests pillaron dos defectos de la lluvia: todas las gotas empezaban hacia el mismo lado y dejaban

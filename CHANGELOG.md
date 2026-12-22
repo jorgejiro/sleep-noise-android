@@ -11,7 +11,10 @@ ya tiene la app instalada, y `docs/play-release-notes.md` es para quien todavía
 
 ---
 
-## [Sin publicar]
+## [1.2.0] — 2026-12-22
+
+versionCode 5. **Enviada a Google Play el 2026-12-22.** Sale de comentarios de usuarios: uno volvía a la ficha de Play para recordar qué era cada
+sonido, y otros dos pedían ruido verde, lluvia y truenos.
 
 ### Añadido
 

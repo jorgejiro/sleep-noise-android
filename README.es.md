@@ -48,17 +48,16 @@ Sin bienvenida, sin cuentas, sin anuncios y sin internet. Abrir la app ya es esc
   <img src="docs/store-assets/capturas/es/telefono/01-suena-enmascarador.png" alt="Pantalla principal sonando el enmascarador" width="200" />
   <img src="docs/store-assets/capturas/es/telefono/02-elegir-temporizador.png" alt="Elegir el temporizador" width="200" />
   <img src="docs/store-assets/capturas/es/telefono/04-control-en-la-notificacion.png" alt="Control desde la notificación" width="200" />
-  <img src="docs/store-assets/capturas/es/telefono/05-ruido-marron.png" alt="Ruido marrón" width="200" />
+  <img src="docs/store-assets/capturas/es/telefono/05-lluvia.png" alt="Lluvia" width="200" />
 </p>
 
 ---
 
 ## ✨ Funciones
 
-### 🎧 Cuatro sonidos, y ni uno más
+### 🎧 Seis sonidos, y cada uno dice para qué sirve
 
-No hay catálogo que recorrer ni mezclas que configurar a las dos de la mañana: cada uno hace algo
-distinto.
+No hay catálogo que recorrer ni mezclas que configurar a las dos de la mañana.
 
 | Sonido | Para qué sirve |
 | :--- | :--- |
@@ -66,6 +65,8 @@ distinto.
 | **Rosa** | El equilibrado: la misma energía en cada octava, el que el oído percibe como más natural |
 | **Blanco** | Plano en todo el espectro. Tapa bien los ruidos agudos y secos |
 | **Marrón** | Grave y envolvente, como lluvia lejana. El más cómodo para dormir |
+| **Verde** | Solo tonos medios: ni retumbo grave ni siseo |
+| **Lluvia** | Constante, con gotas sueltas. Sin truenos ni sobresaltos |
 
 ### 🔊 Generado, no grabado
 

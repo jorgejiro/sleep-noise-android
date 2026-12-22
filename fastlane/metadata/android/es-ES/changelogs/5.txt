@@ -1,0 +1,7 @@
+Dos sonidos nuevos, y la app te explica para qué sirve cada uno.
+
+• Lluvia: constante, con gotas sueltas y sin truenos. Generada en tu teléfono, sin grabación ni bucle.
+• Ruido verde: tonos medios, sin graves ni siseo.
+• Bajo el nombre de cada sonido pone para qué sirve. Toca esa línea para compararlos todos, o mantén pulsado un sonido para leer qué es sin cambiar el que suena.
+
+Sin cuentas, sin nube, sin anuncios y sin seguimiento.

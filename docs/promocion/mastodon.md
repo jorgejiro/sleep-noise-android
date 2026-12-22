@@ -79,7 +79,7 @@ Boosts are very welcome 🙏
 | `docs/store-assets/capturas/en/telefono/01-suena-enmascarador.png` | Main screen of Sleep Noise on a dark background, playing Masking noise at volume 50: a large amber volume ring with a pause button in the centre, a volume slider below, the four sounds (White, Pink, Brown, Masking) with Masking selected, and a Sleep timer row set to No timer. |
 | `docs/store-assets/capturas/en/telefono/02-elegir-temporizador.png` | Sleep timer sheet with its options: No timer (selected), 10, 15, 20, 25, 30, 40 and 50 minutes, 1 hour, 1 hour 30 minutes and 2 hours. |
 | `docs/store-assets/capturas/en/telefono/04-control-en-la-notificacion.png` | Android quick settings with the Sleep Noise media player showing Masking noise, with a pause button, previous and next sound buttons, and a plus button to add ten minutes to the timer. |
-| `docs/store-assets/capturas/en/telefono/05-ruido-marron.png` | Main screen of Sleep Noise playing Brown noise at volume 50, with Brown selected among the four sounds and the sleep timer set to 1 h 30 min. |
+| `docs/store-assets/capturas/en/telefono/05-lluvia.png` | Main screen of Sleep Noise playing Rain at volume 50, with Rain selected among the six sounds and the sleep timer set to 1 h 30 min. |
 
 ---
 
@@ -141,4 +141,4 @@ Se agradece mucho que lo compartas 🙏
 | `docs/store-assets/capturas/es/telefono/01-suena-enmascarador.png` | Pantalla principal de Sleep Noise sobre fondo oscuro, con el enmascarador sonando a volumen 50: un gran aro de volumen ámbar con el botón de pausa en el centro, un control de volumen debajo, los cuatro botones de sonido (Blanco, Rosa, Marrón y Máscara) con Máscara seleccionado, y la fila del temporizador sin temporizador. |
 | `docs/store-assets/capturas/es/telefono/02-elegir-temporizador.png` | Hoja del temporizador con sus opciones: sin temporizador (seleccionada), 10, 15, 20, 25, 30, 40 y 50 minutos, 1 hora, 1 hora y 30 minutos, y 2 horas. |
 | `docs/store-assets/capturas/es/telefono/04-control-en-la-notificacion.png` | Ajustes rápidos de Android con el reproductor de Sleep Noise mostrando el enmascarador, con botón de pausa, botones de sonido anterior y siguiente, y un botón de más para añadir diez minutos al temporizador. |
-| `docs/store-assets/capturas/es/telefono/05-ruido-marron.png` | Pantalla principal de Sleep Noise con el ruido marrón sonando a volumen 50, el marrón seleccionado entre los cuatro sonidos y el temporizador puesto en 1 h 30 min. |
+| `docs/store-assets/capturas/es/telefono/05-lluvia.png` | Pantalla principal de Sleep Noise con la lluvia sonando a volumen 50, la lluvia seleccionada entre los seis sonidos y el temporizador puesto en 1 h 30 min. |

@@ -1,0 +1,6 @@
+package_name("com.jjrapps.sleepnoise")
+
+# The service account of the Play developer account, the same one the other JJRapps apps use. It
+# lives outside every repository. Do not define SUPPLY_JSON_KEY: supply reads it on its own and it
+# would silently win over this file.
+json_key_file(File.expand_path("~/.config/play/jjrmobileapps.json"))

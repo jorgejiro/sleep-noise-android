@@ -19,7 +19,58 @@ Textos de **«Novedades»** («What's new») listos para pegar en Play Console a
 
 ---
 
-## 1.1.1 (versionCode 4) — pendiente de publicar
+## 1.2.0 (versionCode 5) — enviada a Play el 2026-12-22
+
+### es-ES (436 caracteres)
+
+```text
+Dos sonidos nuevos, y la app te explica para qué sirve cada uno.
+
+• Lluvia: constante, con gotas sueltas y sin truenos. Generada en tu teléfono, sin grabación ni bucle.
+• Ruido verde: tonos medios, sin graves ni siseo.
+• Bajo el nombre de cada sonido pone para qué sirve. Toca esa línea para compararlos todos, o mantén pulsado un sonido para leer qué es sin cambiar el que suena.
+
+Sin cuentas, sin nube, sin anuncios y sin seguimiento.
+```
+
+### en-US (430 caracteres)
+
+```text
+Two new sounds, and the app now tells you what each one is for.
+
+• Rain: steady, with loose drops and no thunder. Generated on your phone, with no recording and no loop.
+• Green noise: mid tones, with no rumble and no hiss.
+• Under the name of each sound you can read what it is for. Tap that line to compare them all, or hold a sound to read about it without changing the one playing.
+
+No accounts, no cloud, no ads, no tracking.
+```
+
+### Formato con etiquetas de idioma
+
+```xml
+<es-ES>
+Dos sonidos nuevos, y la app te explica para qué sirve cada uno.
+
+• Lluvia: constante, con gotas sueltas y sin truenos. Generada en tu teléfono, sin grabación ni bucle.
+• Ruido verde: tonos medios, sin graves ni siseo.
+• Bajo el nombre de cada sonido pone para qué sirve. Toca esa línea para compararlos todos, o mantén pulsado un sonido para leer qué es sin cambiar el que suena.
+
+Sin cuentas, sin nube, sin anuncios y sin seguimiento.
+</es-ES>
+<en-US>
+Two new sounds, and the app now tells you what each one is for.
+
+• Rain: steady, with loose drops and no thunder. Generated on your phone, with no recording and no loop.
+• Green noise: mid tones, with no rumble and no hiss.
+• Under the name of each sound you can read what it is for. Tap that line to compare them all, or hold a sound to read about it without changing the one playing.
+
+No accounts, no cloud, no ads, no tracking.
+</en-US>
+```
+
+---
+
+## 1.1.1 (versionCode 4) — publicada
 
 ### es-ES (482 caracteres)
 

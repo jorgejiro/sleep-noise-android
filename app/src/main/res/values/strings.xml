@@ -73,6 +73,13 @@
     <string name="a11y_open_settings">Open settings</string>
     <string name="a11y_back">Back</string>
 
+    <string-array name="changelog_1_2_0">
+        <item>Two new sounds. Rain: steady, with loose drops and no thunder. And green noise: mid tones, with no rumble and no hiss.</item>
+        <item>Each sound now says what it is for, right under its name. Tap that line to compare them all.</item>
+        <item>Hold a sound button to read about it without changing the one that is playing.</item>
+        <item>On small screens the name of the sound no longer disappears.</item>
+    </string-array>
+
     <string-array name="changelog_1_1_1">
         <item>The pause button no longer reads like a square: the two bars now have a visible gap between them.</item>
         <item>Your phone now goes quiet while the noise plays, and back to normal when you stop it. Alarms still get through.</item>

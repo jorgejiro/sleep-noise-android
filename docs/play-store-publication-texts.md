@@ -84,22 +84,24 @@ Noise to sleep, or to cover the room around you. Plays when you open it.
 Límite: 4000 caracteres.
 
 Las tres cosas que este texto dice **a propósito**, porque son las que evitan una valoración de una
-estrella el primer día: que hay **cuatro sonidos y ni uno más**, que el ruido está **generado y no
+estrella el primer día: que hay **seis sonidos y no un catálogo**, que el ruido está **generado y no
 grabado**, y que la interfaz es **oscura siempre**.
 
-### es-ES (3228 caracteres)
+### es-ES (3431 caracteres)
 
 ```text
 Sleep Noise genera ruido para dormir, y para tapar el ruido de alrededor cuando no puedes irte de donde estás. Se abre y suena: no hay que pulsar nada.
 
-Cuatro sonidos, y ni uno más. No hay catálogo que recorrer ni mezclas que configurar a las dos de la mañana: cada uno hace algo distinto.
+Seis sonidos, y cada uno te dice para qué sirve. No hay catálogo que recorrer ni mezclas que configurar a las dos de la mañana.
 
 • Enmascarador, el que viene puesto. Su forma está pensada para tapar conversaciones: pone el 71 % de su energía en la banda de frecuencias donde vive la voz, frente al 9 % del ruido marrón. Es el que quieres con auriculares en un sitio con gente.
 • Rosa, el equilibrado. El que el oído percibe como más natural, porque reparte la misma energía en cada octava.
 • Blanco, plano en todo el espectro. Tapa bien los ruidos agudos y secos.
 • Marrón, grave y envolvente, parecido a la lluvia lejana o al mar de fondo. El más cómodo para dormir, aunque el que menos tapa una conversación.
+• Verde, solo tonos medios: ni retumbo grave ni siseo.
+• Lluvia, constante y con gotas sueltas. Sin truenos ni sobresaltos.
 
-El ruido no está grabado: se genera en tu teléfono, muestra a muestra, mientras lo escuchas. Eso significa que no hay un bucle que se repita y que acabes notando, y tampoco la textura metálica que deja el audio comprimido cuando intenta comprimir algo que no tiene estructura. Suena limpio la primera hora y la octava.
+Ninguno está grabado, tampoco la lluvia: se generan en tu teléfono, muestra a muestra, mientras los escuchas. Eso significa que no hay un bucle que se repita y que acabes notando, y tampoco la textura metálica que deja el audio comprimido cuando intenta comprimir algo que no tiene estructura. Suena limpio la primera hora y la octava.
 
 El temporizador apaga el sonido cuando tú digas: de cinco en cinco hasta la media hora, de diez en diez hasta la hora, y 90 o 120 minutos. Al llegar al final el volumen baja poco a poco durante el último minuto en vez de cortarse de golpe, porque un corte seco despierta a quien justo se estaba durmiendo.
 
@@ -115,7 +117,8 @@ Sin cuentas, sin nube, sin anuncios y sin seguimiento. La app no usa internet en
 
 Qué incluye:
 
-• Cuatro ruidos generados en el dispositivo: enmascarador, rosa, blanco y marrón.
+• Seis sonidos generados en el dispositivo: enmascarador, rosa, blanco, marrón, verde y lluvia.
+• Para qué sirve cada sonido, explicado dentro de la app.
 • Suena al abrir la app, con el último sonido que escuchaste.
 • Temporizador con apagado progresivo, y opción de añadir diez minutos.
 • No molestar automático mientras suena, desactivable, con las alarmas intactas.
@@ -126,19 +129,21 @@ Qué incluye:
 • Sin internet, sin cuentas, sin anuncios, sin seguimiento.
 ```
 
-### en-US (3292 caracteres)
+### en-US (3485 caracteres)
 
 ```text
 Sleep Noise generates noise to help you sleep, and to cover the room around you when you cannot leave it. Open it and it plays — there is nothing to press.
 
-Four sounds, and not one more. No catalogue to scroll through, no mix to configure at two in the morning: each one does something different.
+Six sounds, and each one tells you what it is for. No catalogue to scroll through, no mix to configure at two in the morning.
 
 • Masking, the one it starts with. Its shape is built to cover conversation: it puts 71 % of its energy in the band where speech lives, against brown noise's 9 %. This is the one you want with headphones on in a room full of people.
 • Pink, the balanced one. The one hearing perceives as most natural, because it spreads equal energy across every octave.
 • White, flat across the spectrum. Good at covering sharp, sudden sounds.
 • Brown, deep and enveloping, closer to distant rain or the sea in the background. The most comfortable for sleeping, and the least able to cover a conversation.
+• Green, mid tones only: no deep rumble and no hiss.
+• Rain, steady and with loose drops. No thunder and no sudden sounds.
 
-The noise is not a recording: it is generated on your phone, sample by sample, as you listen. That means there is no loop that repeats until you start noticing it, and none of the metallic texture that compressed audio leaves behind when it tries to compress something with no structure in it. It sounds as clean in the eighth hour as in the first.
+None of them is a recording, not even the rain: they are generated on your phone, sample by sample, as you listen. That means there is no loop that repeats until you start noticing it, and none of the metallic texture that compressed audio leaves behind when it tries to compress something with no structure in it. It sounds as clean in the eighth hour as in the first.
 
 The sleep timer stops the sound whenever you say: in fives up to half an hour, in tens up to an hour, then 90 or 120 minutes. At the end the volume fades down through the last minute instead of cutting out, because an abrupt stop wakes up the person who was finally falling asleep.
 
@@ -154,7 +159,8 @@ No accounts, no cloud, no ads and no tracking. The app never uses the internet: 
 
 What you get:
 
-• Four noises generated on your device: masking, pink, white and brown.
+• Six sounds generated on your device: masking, pink, white, brown, green and rain.
+• What each sound is for, explained inside the app.
 • Plays as soon as you open the app, with the last sound you were listening to.
 • Sleep timer with a gradual fade out, and a button to add ten minutes.
 • Do Not Disturb switched on for you while it plays, optional, with alarms untouched.
@@ -204,10 +210,10 @@ El orden importa: en Play se ven las dos primeras sin desplazarse.
 | # | Escena | Por qué está aquí |
 |---|---|---|
 | 1 | Pantalla principal sonando, el enmascarador | Es la app entera en una imagen, con el sonido que viene puesto |
-| 2 | La rejilla con los cuatro sonidos | Que hay uno pensado para tapar voces, no un catálogo de colores |
-| 3 | Temporizador abierto con los presets | La segunda razón por la que alguien instala esto |
-| 4 | Pantalla principal con el temporizador corriendo | Enseña el estado en uso, no en reposo |
-| 5 | Notificación de control en la sombra | Que se puede pausar sin abrir la app |
+| 2 | Temporizador abierto con los presets | La segunda razón por la que alguien instala esto |
+| 3 | Pantalla principal con el temporizador corriendo | Enseña el estado en uso, no en reposo |
+| 4 | Notificación de control en la sombra | Que se puede pausar sin abrir la app |
+| 5 | La lluvia sonando | Que hay más que colores de ruido, y donde elegir |
 | 6 | Ajustes | Que existe el idioma y que no hay nada raro dentro |
 | 7 | Novedades | Señal de app mantenida |
 
@@ -320,7 +326,7 @@ del repositorio. Verificado con `aapt2 dump badging` sobre el APK de la 1.1.0.
 
 ```text
 Sleep Noise generates background noise offline, for sleeping and for covering the noise of the room
-around you. Four sounds, one of them shaped to cover conversation. The noise is synthesised on the
+around you. Six sounds, one of them shaped to cover conversation. The noise is synthesised on the
 device in real time; the app ships no audio files and never connects to the network. It stores seven
 local preferences and collects no user data.
 ```
@@ -328,7 +334,7 @@ local preferences and collects no user data.
 **es-ES**
 
 ```text
-Sleep Noise genera ruido de fondo sin conexión, para dormir y para tapar el ruido de alrededor. Cuatro
+Sleep Noise genera ruido de fondo sin conexión, para dormir y para tapar el ruido de alrededor. Seis
 sonidos, uno de ellos con la forma pensada para tapar conversaciones. El ruido se sintetiza en el
 dispositivo en tiempo real; la app no incluye ficheros de audio y nunca se conecta a la red. Guarda
 siete preferencias locales y no recoge ningún dato del usuario.

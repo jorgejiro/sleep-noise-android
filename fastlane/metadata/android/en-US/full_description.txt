@@ -1,13 +1,15 @@
 Sleep Noise generates noise to help you sleep, and to cover the room around you when you cannot leave it. Open it and it plays — there is nothing to press.
 
-Four sounds, and not one more. No catalogue to scroll through, no mix to configure at two in the morning: each one does something different.
+Six sounds, and each one tells you what it is for. No catalogue to scroll through, no mix to configure at two in the morning.
 
 • Masking, the one it starts with. Its shape is built to cover conversation: it puts 71 % of its energy in the band where speech lives, against brown noise's 9 %. This is the one you want with headphones on in a room full of people.
 • Pink, the balanced one. The one hearing perceives as most natural, because it spreads equal energy across every octave.
 • White, flat across the spectrum. Good at covering sharp, sudden sounds.
 • Brown, deep and enveloping, closer to distant rain or the sea in the background. The most comfortable for sleeping, and the least able to cover a conversation.
+• Green, mid tones only: no deep rumble and no hiss.
+• Rain, steady and with loose drops. No thunder and no sudden sounds.
 
-The noise is not a recording: it is generated on your phone, sample by sample, as you listen. That means there is no loop that repeats until you start noticing it, and none of the metallic texture that compressed audio leaves behind when it tries to compress something with no structure in it. It sounds as clean in the eighth hour as in the first.
+None of them is a recording, not even the rain: they are generated on your phone, sample by sample, as you listen. That means there is no loop that repeats until you start noticing it, and none of the metallic texture that compressed audio leaves behind when it tries to compress something with no structure in it. It sounds as clean in the eighth hour as in the first.
 
 The sleep timer stops the sound whenever you say: in fives up to half an hour, in tens up to an hour, then 90 or 120 minutes. At the end the volume fades down through the last minute instead of cutting out, because an abrupt stop wakes up the person who was finally falling asleep.
 
@@ -23,7 +25,8 @@ No accounts, no cloud, no ads and no tracking. The app never uses the internet: 
 
 What you get:
 
-• Four noises generated on your device: masking, pink, white and brown.
+• Six sounds generated on your device: masking, pink, white, brown, green and rain.
+• What each sound is for, explained inside the app.
 • Plays as soon as you open the app, with the last sound you were listening to.
 • Sleep timer with a gradual fade out, and a button to add ten minutes.
 • Do Not Disturb switched on for you while it plays, optional, with alarms untouched.

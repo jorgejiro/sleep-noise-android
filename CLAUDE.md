@@ -11,7 +11,11 @@ Guía de trabajo para este repositorio. Léela entera antes de tocar nada.
 > dos evolutivos —**No molestar mientras suena** (RF-22, ADR 008) y el temporizador de cinco en
 > cinco hasta la media hora— van dentro de la 1.1.1, no de una release propia.
 >
-> **1.1.1 (versionCode 4) escrita el 2026-09-27 y lista para enviar a Play.** Además de los dos
+> **1.2.0 (versionCode 5) enviada a Play el 2026-12-22** y etiquetada para F-Droid, donde la app está
+> publicada desde octubre. Suma ruido verde y lluvia (ADR 009) y explica cada sonido dentro de la app
+> (RF-23). Quedan sin probar en hardware real una noche con la lluvia y el recorrido con TalkBack.
+>
+> **1.1.1 (versionCode 4) publicada.** Además de los dos
 > evolutivos de la 1.1.0, arregla el icono de pausa: las dos barras se tocaban en x=12 y se leía como
 > un cuadrado (`bf2f575`). El mecanismo de No molestar está verificado en emulador API 37 y API 31
 > con el build de release; lo que no lo está es una noche entera.
@@ -77,7 +81,7 @@ pero solo su núcleo: escuchar un ruido y poder cambiarlo por otro.
 
 | # | Funcionalidad | Estado |
 |---|---|---|
-| F1 | Seis sonidos —blanco, rosa, marrón, enmascarador, verde y lluvia— en bucle indefinido | ✅ Hecho; verde y lluvia, sin publicar (ADR 009) |
+| F1 | Seis sonidos —blanco, rosa, marrón, enmascarador, verde y lluvia— en bucle indefinido | ✅ Hecho; verde y lluvia, en la 1.2.0 (ADR 009) |
 | F2 | Cambio de sonido en caliente, con crossfade | ✅ Hecho, en el generador y no en el player |
 | F3 | Al abrir la app suena el último sonido escuchado (por defecto, el enmascarador) | ✅ Hecho |
 | F4 | Volumen a nivel medio al arrancar, con slider en la pantalla principal | ✅ Hecho, aro y slider |
@@ -361,6 +365,19 @@ Todo lo que no es código y hace falta para publicar está escrito ya. En H9 se 
 | Pipeline de capturas: 6 escenas × 2 idiomas × 3 formatos | `docs/store-assets/generar-capturas/README.md` |
 | Icono en sus cuatro piezas, y el 512 de la ficha | `docs/design/icono/`, generado por `scripts/generar-iconos.py` |
 | Changelog interno | `CHANGELOG.md` |
+
+**Subir una versión** es un comando, con la clave de firma en Bitwarden y la cuenta de servicio de Play
+en `~/.config/play/jjrmobileapps.json`:
+
+```bash
+fastlane validar                      # comprueba ficha y credenciales, no publica nada
+con-claves 'fastlane subir'           # compila el AAB y lo publica en producción
+con-claves 'fastlane subir images:true'   # además, icono, cabecera y capturas de teléfono
+```
+
+La ficha que sube es `fastlane/metadata/android/`, la misma que lee F-Droid, y sus textos los escribe
+`scripts/generar-textos-ficha.py`. Las capturas de tablet no están ahí: se suben aparte desde
+`docs/store-assets/capturas/`. F-Droid no necesita más que el tag `vX.Y.Z`.
 
 Dos trampas conocidas, ambas capaces de bloquear una release:
 

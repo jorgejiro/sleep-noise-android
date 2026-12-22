@@ -48,17 +48,16 @@ No welcome screens, no accounts, no ads and no internet. Opening the app is alre
   <img src="docs/store-assets/capturas/en/telefono/01-suena-enmascarador.png" alt="Main screen playing the masking noise" width="200" />
   <img src="docs/store-assets/capturas/en/telefono/02-elegir-temporizador.png" alt="Choosing the sleep timer" width="200" />
   <img src="docs/store-assets/capturas/en/telefono/04-control-en-la-notificacion.png" alt="Control from the notification" width="200" />
-  <img src="docs/store-assets/capturas/en/telefono/05-ruido-marron.png" alt="Brown noise" width="200" />
+  <img src="docs/store-assets/capturas/en/telefono/05-lluvia.png" alt="Rain" width="200" />
 </p>
 
 ---
 
 ## ✨ Features
 
-### 🎧 Four sounds, and not one more
+### 🎧 Six sounds, and each one says what it is for
 
-No catalogue to scroll through, no mix to configure at two in the morning: each one does something
-different.
+No catalogue to scroll through, no mix to configure at two in the morning.
 
 | Sound | What it is for |
 | :--- | :--- |
@@ -66,6 +65,8 @@ different.
 | **Pink** | The balanced one: equal energy in every octave, the one hearing perceives as most natural |
 | **White** | Flat across the spectrum. Good at covering sharp, sudden sounds |
 | **Brown** | Deep and enveloping, like distant rain. The most comfortable for sleeping |
+| **Green** | Mid tones only: no deep rumble and no hiss |
+| **Rain** | Steady, with loose drops. No thunder and no sudden sounds |
 
 ### 🔊 Generated, not recorded
 
