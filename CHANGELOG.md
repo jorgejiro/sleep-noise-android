@@ -11,6 +11,20 @@ ya tiene la app instalada, y `docs/play-release-notes.md` es para quien todavía
 
 ---
 
+## [Sin publicar]
+
+### Añadido
+
+- **Qué es cada sonido, dentro de la app** (RF-23). Una línea bajo el nombre dice para qué sirve el
+  que está elegido, y al tocarla se abre una hoja con los cuatro descritos. Mantener pulsada una
+  píldora abre la misma hoja con ese sonido destacado, sin cambiar el que suena. Lo pidió un usuario
+  que volvía a la ficha de Play cada vez para recordarlo.
+
+### Arreglado
+
+- **En pantallas bajas el nombre del sonido desaparecía.** El aro medía 264 dp siempre y se quedaba
+  con todo el alto. Ahora encoge para dejar sitio al texto.
+
 ## [1.1.1] — 2026-09-27
 
 La 1.1.0 se escribió y se validó en GitHub, pero nunca se envió a Google Play. Esta versión la

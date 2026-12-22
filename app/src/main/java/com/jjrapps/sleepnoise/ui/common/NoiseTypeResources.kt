@@ -28,6 +28,24 @@ fun NoiseType.shortNameRes(): Int = when (this) {
     NoiseType.Masking -> R.string.sound_masking_short
 }
 
+/** What the sound is for, in the few words that fit under its name. */
+@StringRes
+fun NoiseType.taglineRes(): Int = when (this) {
+    NoiseType.White -> R.string.sound_white_tagline
+    NoiseType.Pink -> R.string.sound_pink_tagline
+    NoiseType.Brown -> R.string.sound_brown_tagline
+    NoiseType.Masking -> R.string.sound_masking_tagline
+}
+
+/** What the sound is for, at the length the comparison sheet has room for. */
+@StringRes
+fun NoiseType.descriptionRes(): Int = when (this) {
+    NoiseType.White -> R.string.sound_white_description
+    NoiseType.Pink -> R.string.sound_pink_description
+    NoiseType.Brown -> R.string.sound_brown_description
+    NoiseType.Masking -> R.string.sound_masking_description
+}
+
 /** Each icon draws the shape of its own spectrum: flat, sloping, or a plateau. */
 @DrawableRes
 fun NoiseType.iconRes(): Int = when (this) {

@@ -3,7 +3,7 @@ package com.jjrapps.sleepnoise.ui.player
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -30,6 +30,9 @@ import kotlin.math.atan2
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
+/** The size it is designed at (ADR 002). Short screens get a smaller one. */
+val VolumeRingDiameter = 264.dp
+
 /**
  * The volume ring: the one dominant element of the screen, and a control.
  *
@@ -47,13 +50,14 @@ fun VolumeRing(
     volume: Int,
     onVolumeChange: (Int) -> Unit,
     accessibilityLabel: String,
-    diameter: Dp = 264.dp,
+    diameter: Dp = VolumeRingDiameter,
     strokeWidth: Dp = 5.6.dp,
     content: @Composable () -> Unit
 ) {
     val density = LocalDensity.current
     val stroke = with(density) { strokeWidth.toPx() }
-    val touchTolerance = with(density) { 56.dp.toPx() }
+    // In proportion, so that a smaller ring does not claim drags on the play button.
+    val touchTolerance = with(density) { (56.dp * (diameter / VolumeRingDiameter)).toPx() }
 
     fun volumeFromOffset(offset: Offset, size: Size): Int? {
         val centre = Offset(size.width / 2f, size.height / 2f)
@@ -72,7 +76,8 @@ fun VolumeRing(
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .size(diameter)
+            // Required, so that a tight parent can never turn the circle into an oval.
+            .requiredSize(diameter)
             .semantics {
                 contentDescription = accessibilityLabel
                 progressBarRangeInfo = ProgressBarRangeInfo(volume.toFloat(), 0f..100f, 100)
@@ -81,12 +86,12 @@ fun VolumeRing(
                     true
                 }
             }
-            .pointerInput(Unit) {
+            .pointerInput(touchTolerance) {
                 detectDragGestures { change, _ ->
                     volumeFromOffset(change.position, size.toSize())?.let(onVolumeChange)
                 }
             }
-            .pointerInput(Unit) {
+            .pointerInput(touchTolerance) {
                 detectTapGestures { position ->
                     volumeFromOffset(position, size.toSize())?.let(onVolumeChange)
                 }

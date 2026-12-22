@@ -13,6 +13,19 @@
     <string name="sound_masking_name">Masking noise</string>
     <string name="sound_pink_short">Pink</string>
     <string name="sound_masking_short">Masking</string>
+
+    <!-- What each sound is for: one line under its name, and the longer text in the
+         sheet that compares the four (RF-23). -->
+    <string name="sound_white_tagline">Covers sharp, sudden sounds</string>
+    <string name="sound_pink_tagline">Balanced and natural</string>
+    <string name="sound_brown_tagline">Deep, comfortable for sleep</string>
+    <string name="sound_masking_tagline">Covers conversation</string>
+    <string name="sound_white_description">Flat across the whole spectrum. Good at covering sharp, sudden sounds.</string>
+    <string name="sound_pink_description">The balanced one. Hearing perceives it as the most natural, because it spreads equal energy across every octave.</string>
+    <string name="sound_brown_description">Deep and enveloping, like distant rain or the sea in the background. The most comfortable for sleeping, and the least able to cover a conversation.</string>
+    <string name="sound_masking_description">Shaped to cover conversation: it puts its energy where speech lives. The one to use with headphones when there are people around.</string>
+    <string name="sound_info_title">About the sounds</string>
+    <string name="a11y_sound_info">More information</string>
     <string name="timer_title">Sleep timer</string>
     <string name="player_volume_label">Volume %1$d</string>
     <string name="timer_minutes_only">%1$d min</string>

@@ -13,18 +13,22 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,15 +45,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -63,10 +70,14 @@ import com.jjrapps.sleepnoise.ui.common.rememberDoNotDisturbAccess
 import com.jjrapps.sleepnoise.ui.common.iconRes
 import com.jjrapps.sleepnoise.ui.common.nameRes
 import com.jjrapps.sleepnoise.ui.common.shortNameRes
+import com.jjrapps.sleepnoise.ui.common.taglineRes
 import com.jjrapps.sleepnoise.ui.common.formatRemaining
 import com.jjrapps.sleepnoise.ui.theme.SleepNoiseColors
 import com.jjrapps.sleepnoise.ui.theme.SleepNoiseTheme
 import com.jjrapps.sleepnoise.ui.timer.TimerSheet
+
+/** Below this the ring would touch the 100 dp play button inside it. */
+private val MinRingDiameter = 120.dp
 
 @Composable
 fun PlayerScreen(
@@ -128,7 +139,7 @@ private fun DoNotDisturbPrompt(
 }
 
 @Composable
-private fun PlayerContent(
+internal fun PlayerContent(
     state: PlaybackState,
     onOpenSettings: () -> Unit,
     onTogglePlay: () -> Unit,
@@ -137,6 +148,8 @@ private fun PlayerContent(
     onTimerChange: (Int) -> Unit
 ) {
     var showTimerSheet by rememberSaveable { mutableStateOf(false) }
+    // The sound the info sheet highlights, or null while the sheet is closed.
+    var soundInfo by rememberSaveable { mutableStateOf<NoiseType?>(null) }
     val context = LocalContext.current
 
     Column(
@@ -170,13 +183,22 @@ private fun PlayerContent(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            BreathingHalo(playing = state.isPlaying) {
-                VolumeRing(
-                    volume = state.volume,
-                    onVolumeChange = onVolumeChange,
-                    accessibilityLabel = stringResource(R.string.a11y_volume_ring)
-                ) {
-                    PlayButton(isPlaying = state.isPlaying, onClick = onTogglePlay)
+            // Weighted so the text below is measured first: on a short screen it is the
+            // ring that shrinks, not the name of the sound that disappears.
+            BoxWithConstraints(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.weight(1f, fill = false)
+            ) {
+                val diameter = maxHeight.coerceIn(MinRingDiameter, VolumeRingDiameter)
+                BreathingHalo(playing = state.isPlaying) {
+                    VolumeRing(
+                        volume = state.volume,
+                        onVolumeChange = onVolumeChange,
+                        accessibilityLabel = stringResource(R.string.a11y_volume_ring),
+                        diameter = diameter
+                    ) {
+                        PlayButton(isPlaying = state.isPlaying, onClick = onTogglePlay)
+                    }
                 }
             }
 
@@ -185,9 +207,16 @@ private fun PlayerContent(
                 text = stringResource(state.noise.nameRes()),
                 style = MaterialTheme.typography.displaySmall,
                 color = SleepNoiseColors.OnBackground,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                // "Ruido enmascarador" does not fit at full size in 360 dp, and a
+                // second line would be taken from the ring.
+                maxLines = 1,
+                autoSize = TextAutoSize.StepBased(
+                    minFontSize = 20.sp,
+                    maxFontSize = MaterialTheme.typography.displaySmall.fontSize
+                )
             )
-            Spacer(Modifier.height(9.dp))
+            SoundTagline(noise = state.noise, onClick = { soundInfo = state.noise })
             Text(
                 text = stringResource(R.string.player_volume_label, state.volume).uppercase(),
                 style = MaterialTheme.typography.labelMedium,
@@ -225,6 +254,7 @@ private fun PlayerContent(
                             type = type,
                             selected = state.noise == type,
                             onClick = { onSelectNoise(type) },
+                            onLongClick = { soundInfo = type },
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -248,6 +278,50 @@ private fun PlayerContent(
                 showTimerSheet = false
             },
             onDismiss = { showTimerSheet = false }
+        )
+    }
+
+    soundInfo?.let { highlighted ->
+        SoundInfoSheet(highlighted = highlighted, onDismiss = { soundInfo = null })
+    }
+}
+
+/**
+ * What the current sound is for, always in view, and the way into the sheet that
+ * compares the four (RF-23).
+ *
+ * Holding a pill opens the same sheet, but nothing on screen says so: that is the
+ * shortcut, and this line is the path that does not need discovering. Same rule as
+ * the ring and the slider, ADR 002.
+ */
+@Composable
+private fun SoundTagline(noise: NoiseType, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(
+                onClickLabel = stringResource(R.string.a11y_sound_info),
+                role = Role.Button,
+                onClick = onClick
+            )
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = stringResource(noise.taglineRes()),
+            style = MaterialTheme.typography.bodyMedium,
+            color = SleepNoiseColors.OnBackgroundVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.weight(1f, fill = false)
+        )
+        Icon(
+            painter = painterResource(R.drawable.ic_info),
+            contentDescription = null,
+            tint = SleepNoiseColors.OnBackgroundVariant,
+            modifier = Modifier
+                .padding(start = 8.dp)
+                .size(16.dp)
         )
     }
 }
@@ -331,6 +405,7 @@ private fun NoisePill(
     type: NoiseType,
     selected: Boolean,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val background = if (selected) SleepNoiseColors.SurfaceSelected else SleepNoiseColors.Surface
@@ -341,7 +416,11 @@ private fun NoisePill(
             .height(58.dp)
             .background(background, MaterialTheme.shapes.medium)
             .border(1.dp, border, MaterialTheme.shapes.medium)
-            .clickable(onClick = onClick),
+            .combinedClickable(
+                onLongClickLabel = stringResource(R.string.a11y_sound_info),
+                onLongClick = onLongClick,
+                onClick = onClick
+            ),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {

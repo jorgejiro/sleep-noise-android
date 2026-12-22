@@ -142,21 +142,26 @@ El grano va como puntos vectoriales porque un `VectorDrawable` de Android no sop
 |---|---|---|
 | P1 | Reproductor | Lanzador (pantalla de inicio de la app) |
 | P2 | Temporizador (hoja modal inferior) | P1, fila «Temporizador» |
+| P5 | Sobre los sonidos (hoja modal inferior) | P1, línea bajo el nombre, o pulsación larga en una píldora |
 | P3 | Ajustes | P1, icono de engranaje |
 | P4 | Novedades | P3, fila «Novedades» |
 
-Navegación con Navigation Compose. P2 es un `ModalBottomSheet`, no un destino de navegación.
+Navegación con Navigation Compose. P2 y P5 son `ModalBottomSheet`, no destinos de navegación.
 Predictive back activo en todas.
 
 ### P1 · Reproductor
 
 De arriba abajo: marca «SLEEP NOISE» e icono de ajustes · aro de volumen de 264 dp con el botón de
-play/pausa de 100 dp en el centro · nombre del sonido a 34 sp · línea de volumen («VOLUMEN 50») ·
+play/pausa de 100 dp en el centro · nombre del sonido a 34 sp · **línea que dice para qué sirve**, con
+un icono de información (RF-23) · línea de volumen («VOLUMEN 50») ·
 **slider de volumen** · cuatro píldoras de sonido en rejilla 2×2 · separador · fila de temporizador
 con su estado y un chevron.
 
 El slider es la corrección acordada sobre el mockup: el aro es un atajo, el slider es el camino
 garantizado.
+
+En una pantalla baja el aro **encoge** (hasta 120 dp) para que el nombre y la línea quepan. Cede el
+aro y no el texto.
 
 ### P2 · Temporizador
 
@@ -236,6 +241,17 @@ una interrupción, es el final. El usuario ha acabado de escuchar.
 > **Por qué no es un ajuste.** Si abrir la app es «empieza», pausar tiene que ser «he terminado»: es
 > el mismo gesto de cerrar. Ofrecerlo como opción sería preguntar algo que nadie quiere decidir, y
 > dejaría media app con un control colgado en la sombra toda la noche.
+
+**RF-23 · Qué es cada sonido, dentro de la app.** Bajo el nombre del sonido hay siempre una línea que
+dice para qué sirve. Nace del comentario de un usuario que tenía que volver a la ficha de Play cada vez
+para recordarlo.
+
+- *Cuando* se toca esa línea, *entonces* se abre la hoja «Sobre los sonidos» con los cuatro
+  descritos y el que está elegido destacado.
+- *Cuando* se mantiene pulsada una píldora, *entonces* se abre la misma hoja con **ese** sonido
+  destacado, **sin cambiar el que suena**. Es un atajo: el camino que no hay que descubrir es la
+  línea, por la misma razón que el slider acompaña al aro (ADR 002).
+- La hoja solo informa. Nada de lo que se toca en ella cambia el sonido.
 
 ### 5.2 Temporizador
 
